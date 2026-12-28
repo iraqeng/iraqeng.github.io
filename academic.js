@@ -1,0 +1,69 @@
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const nav=$('#navigation'),toggle=$('.toggle');
+function menu(on){nav.classList.toggle('open',on);toggle.setAttribute('aria-expanded',String(on))}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));
+document.addEventListener('click',ev=>{if(!toggle.contains(ev.target))menu(false)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}});
+if(!$('#pub'))return;
+const navLinks=all('nav a');
+function active(){
+ let top=0,here=null;
+ navLinks.forEach(a=>{let y=$(a.hash).getBoundingClientRect().top;if(y<=118&&(!here||y>top)){top=y;here=a}});
+ navLinks.forEach(a=>a.classList.toggle('active',a===here))
+}
+window.addEventListener('scroll',active,{passive:true});active();
+const reel=$('.reel'),cards=all('.photo'),dialog=$('dialog'),pic=$('.viewer img'),cap=$('#photoTitle'),jump=$('.viewer .more');
+function move(dir){
+ const max=reel.scrollWidth-reel.clientWidth,step=cards[1].offsetLeft-cards[0].offsetLeft;
+ const now=reel.scrollLeft;
+ reel.scrollTo({left:dir===1&&now>max-6?0:dir===-1&&now<6?max:Math.max(0,Math.min(max,now+dir*step)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+}
+let current=0;
+function view(n){
+ current=(n+cards.length)%cards.length;
+ const c=cards[current],im=c.querySelector('img');
+ pic.src=im.src;pic.alt=im.alt;cap.textContent=c.querySelector('.photoTitle').textContent;
+ $('.viewerBottom p').textContent=c.dataset.desc;jump.href=c.dataset.url;jump.textContent=c.dataset.link+' ↗';
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+}
+cards.forEach((c,i)=>c.onclick=()=>view(i));
+all('[data-cmd]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.cmd==='close'){dialog.close();return}
+ const dir=b.dataset.cmd==='next'?1:-1;
+ if(dialog.open)view(current+dir);else move(dir);
+});
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')view(current+1);if(e.key==='ArrowLeft')view(current-1)};
+const papers=all('#pub li'),search=$('#q'),topic=$('#topic'),date=$('#date'),free=$('#free'),reset=$('#reset'),show=$('#showpapers'),count=$('#count');
+let expanded=false;
+const norm=t=>t.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const idx=papers.map(el=>norm([el.querySelector('.titlelink').textContent,el.querySelector('p').textContent,el.dataset.doi,el.dataset.topic,el.dataset.year,topic.querySelector('[value="'+el.dataset.topic+'"]').textContent].join(' ')));
+function filter(){
+ const terms=norm(search.value).split(' ');let n=0;
+ const filtering=!!(search.value.trim()||date.value||topic.value||free.checked);
+ papers.forEach((p,i)=>{
+ const match=(!topic.value||p.dataset.topic===topic.value)&&(!date.value||date.value===p.dataset.year)&&(!free.checked||'free' in p.dataset)&&terms.every(t=>idx[i].includes(t));
+ if(match)n++;
+ const fold=match&&!filtering&&!expanded&&n>6;
+ p.classList.toggle('folded',fold);p.hidden=!match||fold;
+ });
+ count.textContent=n?('Showing '+(filtering||expanded?n:Math.min(6,n))+' of '+papers.length+' selected papers'):'No papers match these filters.';
+ reset.hidden=!filtering;show.hidden=filtering||n<=6;
+ show.textContent=expanded?'Show fewer papers':'Show all '+n+' papers';show.setAttribute('aria-expanded',String(expanded));
+}
+$('.filters').hidden=false;
+search.oninput=filter;topic.onchange=date.onchange=free.onchange=filter;
+reset.onclick=()=>{search.value=date.value=topic.value='';free.checked=false;expanded=false;filter();search.focus()};
+show.onclick=()=>{expanded=!expanded;filter();if(!expanded)$('#publications').scrollIntoView()};
+filter();
+const projects=all('#pr li'),btn=$('#showprojects');let opened=false;
+function showProjects(){
+ projects.forEach((li,i)=>{li.hidden=!opened&&i>=4;li.classList.toggle('folded',li.hidden)});
+ btn.setAttribute('aria-expanded',String(opened));btn.textContent=opened?'Show fewer projects':'View all '+projects.length+' projects'
+}
+btn.hidden=false;btn.onclick=()=>{opened=!opened;showProjects();if(!opened)$('#projects').scrollIntoView()};showProjects();
+if(location.hash==='#committees')$('#committees').open=true;
+})();

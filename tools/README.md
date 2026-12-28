@@ -27,3 +27,5 @@ Run everything from the repository root, and finish with `python3 tools/site.py 
  "paragraphs": ["First", "Second"], "links": [{"text": "Source", "url": "https://example.org"}],
  "image_alt": "What the picture shows", "image_caption": "Optional"}
 ```
+
+Page design: `academic.css`, `academic.js` and `tools/shell.html` (header and footer of every new page).

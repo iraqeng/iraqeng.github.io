@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iraqeng.github.io/sitemap.xml

@@ -16,11 +16,12 @@ CC = {
     'cc-by-nc-nd-4.0': ('Creative Commons Attribution-NonCommercial-NoDerivatives (CC BY-NC-ND 4.0)', 'by-nc-nd/4.0'),
     'cc-by-nc-nd-3.0': ('Creative Commons Attribution-NonCommercial-NoDerivs (CC BY-NC-ND 3.0)', 'by-nc-nd/3.0'),
 }
-STYLE = ('<style>body{margin:0;font:18px/1.65 Overpass,"Segoe UI",Arial,sans-serif;color:#1d1714;background:#fff}'
-         'header{background:#1257a6;padding:16px}header a{color:#fff;font-weight:600}main{max-width:760px;margin:0 auto;padding:32px 16px 64px}'
-         'h1{font-size:34px;line-height:1.2}a{color:#1257a6}.b{display:inline-block;background:#1257a6;color:#fff;padding:10px 20px;'
-         'border-radius:4px;text-decoration:none;font-weight:600}img{display:block;max-width:100%;height:auto}figure{margin:28px 0}'
-         'figcaption{font-size:15px;color:#5f534c;margin-top:8px}</style>')
+BACK = '''<svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>'''
+PDF = '''<svg aria-hidden="true" class="lucide lucide-file-text" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg>'''
+ARROW = '''<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg>'''
+
+PUB = re.compile(r'(<ul class="pub" id="pub">)(.*?)(</ul>)', re.S)
+NEWS = re.compile(r'(<section id="news".*?<ul>)(.*?)(</ul>)', re.S)
 
 
 def read(p):
@@ -46,10 +47,11 @@ def slug_ok(s):
         die('slug must be lower case letters, digits and hyphens')
 
 
-def page(title, head, body):
-    return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{E(title)}</title>\n{head}{STYLE}\n</head>\n<body>\n'
-            f'<header><a href="index.html">Dr. Ahmed Al-Bayati</a></header>\n<main>\n{body}\n</main>\n</body>\n</html>\n')
+def page(title, head, body, kind):
+    back = '<a class="back" href="index.html#%s">%s %s</a>' % (kind, BACK, kind.capitalize())
+    main = f'<main id="main" class="article {kind}">{back}{body}</main>'
+    return ('<!DOCTYPE html>\n<html lang="en" id="top">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+            f'<title>{E(title)}</title>\n{head}' + read('tools/shell.html').replace('{{MAIN}}', main))
 
 
 def names(au):
@@ -70,9 +72,9 @@ def article(d, pdf):
         cite += f", {d['volume']}" + (f"({d['issue']})" if d.get('issue') else '')
     if d.get('pages'):
         cite += ', ' + d['pages'].replace('-', '–')
-    href, line = link, E(cite) + '.'
-    if d.get('conference'):
-        line += ' Conference paper.'
+    href, line = link, E(cite) + ('. Conference paper' if d.get('conference') else '')
+    label = 'Publisher' if d.get('conference') else 'Journal'
+    links = ''
     free = bool(d.get('open_access'))
     if pdf:
         need(d, 'slug', 'abstract', 'license')
@@ -98,26 +100,34 @@ def article(d, pdf):
             p = re.split('[-–]', d['pages'])
             m += [('firstpage', p[0])] + ([('lastpage', p[1])] if len(p) > 1 else [])
         m += [('doi', doi), ('pdf_url', BASE + s + '.pdf')]
-        head = ''.join(f'<meta name="citation_{k}" content="{E(v)}">\n' for k, v in m)
+        head = ''.join(f'<meta name="citation_{k}" content="{E(v)}">\n' for k, v in m) + f'<link rel="canonical" href="{BASE}{s}.html">'
         write(s + '.html', page(d['title'], head,
               f"<h1>{E(d['title'])}</h1>\n<p>{E(names(d['authors']))}</p>\n<p>{E(cite)}, {year}. <a href=\"{E(link)}\">{E(link)}</a></p>\n"
-              f"<h2>Abstract</h2>\n<p>{E(d['abstract'])}</p>\n<p><a class=\"b\" href=\"{s}.pdf\">Download the PDF</a></p>\n<p>{note}</p>"))
+              f"<h2>Abstract</h2>\n<p>{E(d['abstract'])}</p>\n<p><a class=\"b\" href=\"{s}.pdf\">Download the PDF</a></p>\n<p>{note}</p>", 'publications'))
         href, free = s + '.html', True
-        line += f' <a href="{s}.pdf">Free PDF</a>, <a href="{E(link)}">{"publisher" if d.get("conference") else "journal"} page</a>'
+        links = f'<a class="pdf" href="{s}.pdf" aria-label="Read PDF of {E(d["title"])}">{PDF} PDF</a>'
     elif free:
-        line += ' Open access at the publisher'
-    li = f'<li data-y="{year}"{" data-free" if free else ""}><b>{year}</b><div><a href="{E(href)}">{E(d["title"])}</a><p class="mute">{line}</p></div></li>'
-    rows = read('index.html').split('\n')
-    old = [r for r in rows if r.startswith('<li data-') and f'doi.org/{doi.lower()}"' in html.unescape(r).lower()]
-    rows = [r for r in rows if r not in old]
-    start = [i for i, r in enumerate(rows) if f'class="tp" data-t="{d["topic"]}"' in r]
-    if len(start) != 1:
-        die('topic must be one of: ' + ', '.join(re.findall(r'class="tp" data-t="([^"]+)"', '\n'.join(rows))))
-    i = start[0] + 1
-    while rows[i].startswith('<li') and int(re.search(r'data-y="(\d+)"', rows[i])[1]) > int(year):
-        i += 1
-    rows.insert(i, li)
-    write('index.html', '\n'.join(rows))
+        links = '<span class="free">Open access</span>'
+    h = read('index.html')
+    if f'<option value="{d["topic"]}">' not in h:
+        die('topic must be one of: ' + ', '.join(re.findall(r'data-topic="([^"]+)"', h)))
+    li = (f'<li data-year="{year}" data-topic="{d["topic"]}" data-doi="{E(link)}"{" data-free" if free else ""}><span class="year">{year}</span>'
+          f'<div><a class="titlelink" href="{E(href)}">{E(d["title"])}</a><p>{line}</p></div><div class="paperlinks">{links}<a href="{E(link)}">{label} {ARROW}</a></div></li>')
+    m = PUB.search(h)
+    items = re.findall(r'<li data-year=.*?</li>', m[2], re.S)
+    same = lambda x: html.unescape(re.search(r'data-doi="([^"]*)"', x)[1]).lower() == link.lower()
+    old = [x for x in items if same(x)]
+    items = [x for x in items if not same(x)]
+    n = next((k for k, x in enumerate(items) if int(re.search(r'data-year="(\d+)"', x)[1]) <= int(year)), len(items))
+    items.insert(n, li)
+    h = h[:m.start(2)] + ''.join(items) + h[m.end(2):]
+    h = re.sub(r'\d+ selected papers', f'{len(items)} selected papers', h)
+    sel = re.search(r'<select id="date".*?</select>', h, re.S)
+    if f'value="{year}"' not in sel[0]:
+        ys = sorted(set(re.findall(r'value="(\d{4})"', sel[0])) | {year}, reverse=True)
+        first = sel[0][:sel[0].index('</option>') + 9]
+        h = h.replace(sel[0], first + ''.join(f'<option value="{y}">{y}</option>' for y in ys) + '</select>')
+    write('index.html', h)
     print(('replaced' if old else 'added'), 'under', d['topic'] + ':', d['title'])
 
 
@@ -131,7 +141,11 @@ def news(d, image):
     if image:
         need(d, 'image_alt')
         img = f"news-{d['slug']}{os.path.splitext(image)[1].lower()}"
-        shutil.copyfile(image, img)
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(image))
+        im.thumbnail((1400, 1400))
+        img = os.path.splitext(img)[0] + '.jpg'
+        im.convert('RGB').save(img, quality=82, optimize=True)  # also drops location data
         fig = f'\n<figure><img src="{img}" alt="{E(d["image_alt"])}">' + (f'<figcaption>{E(d["image_caption"])}</figcaption>' if d.get('image_caption') else '') + '</figure>'
     links = ''
     if d.get('links'):
@@ -139,17 +153,13 @@ def news(d, image):
     paras = [f'<p>{E(p)}</p>' for p in d['paragraphs']]
     write(f, page(d['title'], f'<meta name="description" content="{E(d["summary"])}">\n<link rel="canonical" href="{BASE}{f}">\n',
           f'<p>News, {shown}</p>\n<h1>{E(d["title"])}</h1>\n' + paras[0] + fig + '\n' + '\n'.join(paras[1:]) + links +
-          '\n<h2>Contact</h2>\n<p>Dr. Ahmed Al-Bayati, <a href="mailto:aalbayati@ltu.edu">aalbayati@ltu.edu</a></p>\n<p><a class="b" href="index.html">Visit the home page</a></p>'))
+          '\n<h2>Contact</h2>\n<p>Dr. Ahmed Al-Bayati, <a href="mailto:aalbayati@ltu.edu">aalbayati@ltu.edu</a></p>\n<p><a class="b" href="index.html">Visit the home page</a></p>', 'news'))
     h = read('index.html')
-    sec = re.search(r'(<section class="band" id="news"[^>]*><h2>News</h2>)(.*?)(</section>)', h, re.S)
-    items = re.findall(r'<p class="mute">.*?</h3>', sec[2], re.S)
-    items = [x for x in items if f'href="{f}"' not in x]
-    items.append(f'<p class="mute">{shown}</p><h3 style="font-size:21px;max-width:36em"><a href="{f}">{E(d["title"])}</a></h3>')
-    key = lambda x: datetime.datetime.strptime(re.search(r'<p class="mute"[^>]*>(.*?)</p>', x)[1], '%B %d, %Y')
-    items = [x.replace(' style="margin-top:24px"', '') for x in items]
-    items.sort(key=key, reverse=True)
-    items = [x if n == 0 else x.replace('<p class="mute">', '<p class="mute" style="margin-top:24px">', 1) for n, x in enumerate(items)]
-    write('index.html', h[:sec.start(2)] + ''.join(items) + h[sec.end(2):])
+    sec = NEWS.search(h)
+    items = [x for x in re.findall(r'<li>.*?</li>', sec[2], re.S) if f'href="{f}"' not in x]
+    items.append(f'<li><time datetime="{d["date"]}">{shown}</time><a href="{f}">{E(d["title"])}{ARROW}</a></li>')
+    items.sort(key=lambda x: re.search(r'datetime="([^"]+)"', x)[1], reverse=True)
+    write('index.html', h[:sec.start(2)] + '\n' + '\n'.join(items) + '\n' + h[sec.end(2):])
     print('news added:', d['title'])
 
 
@@ -163,6 +173,9 @@ def check():
         for u in set(re.findall(r'(?:href|src)="([^"#:]+)"', h)):
             if not os.path.exists(html.unescape(u)):
                 bad.append(f'{p}: missing file {u}')
+        for t in re.findall(r'<img [^>]*src="(?!data:)([^"]+)"', h):
+            if os.path.exists(t) and os.path.getsize(t) > 700_000:
+                bad.append(f'{p}: picture {t} is over 700 KB, make it smaller')
         m = re.search(r'citation_pdf_url" content="([^"]+)"', h)
         if m and not os.path.exists(m[1].replace(BASE, '')):
             bad.append(f'{p}: citation_pdf_url has no file')
@@ -172,7 +185,7 @@ def check():
     for p in pages:
         if p != 'index.html' and f'href="{p}"' not in h:
             bad.append(f'{p}: not linked from the home page')
-    n = len(re.findall(r'^<li data-', h, re.M))
+    n = len(re.findall(r'<li data-year=', PUB.search(h)[2]))
     if n < 43:
         bad.append(f'home page lists only {n} papers; it had 43')
     urls = [''] + [p for p in pages if p != 'index.html'] + sorted(glob.glob('*.pdf'))
