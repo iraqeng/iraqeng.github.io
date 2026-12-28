@@ -7,6 +7,12 @@ toggle.onclick=()=>menu(!nav.classList.contains('open'));
 document.addEventListener('click',ev=>{if(!toggle.contains(ev.target))menu(false)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}});
 if(!$('#pub'))return;
+const scenes=all('.scene'),pause=$('#pause');let at=0,timer=0;
+function load(n){const s=scenes[n];if(s.dataset.src){s.src=s.dataset.src;delete s.dataset.src}return s}
+function turn(){const n=(at+1)%scenes.length,s=load(n);if(!s.complete||!s.naturalWidth)return;scenes[at].classList.remove('on');s.classList.add('on');at=n;load((n+1)%scenes.length)}
+function play(on){clearInterval(timer);if(on){load((at+1)%scenes.length);timer=setInterval(turn,6000)}pause.classList.toggle('stopped',!on);pause.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow')}
+pause.hidden=false;pause.onclick=()=>{play(pause.classList.contains('stopped'))};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)play(false);else window.addEventListener('load',()=>play(true));
 const navLinks=all('nav a');
 function active(){
  let top=0,here=null;
@@ -14,12 +20,7 @@ function active(){
  navLinks.forEach(a=>a.classList.toggle('active',a===here))
 }
 window.addEventListener('scroll',active,{passive:true});active();
-const reel=$('.reel'),cards=all('.photo'),dialog=$('dialog'),pic=$('.viewer img'),cap=$('#photoTitle'),jump=$('.viewer .more');
-function move(dir){
- const max=reel.scrollWidth-reel.clientWidth,step=cards[1].offsetLeft-cards[0].offsetLeft;
- const now=reel.scrollLeft;
- reel.scrollTo({left:dir===1&&now>max-6?0:dir===-1&&now<6?max:Math.max(0,Math.min(max,now+dir*step)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-}
+const cards=all('.photo'),dialog=$('dialog'),pic=$('.viewer img'),cap=$('#photoTitle'),jump=$('.viewer .more');
 let current=0;
 function view(n){
  current=(n+cards.length)%cards.length;
@@ -33,7 +34,7 @@ cards.forEach((c,i)=>c.onclick=()=>view(i));
 all('[data-cmd]').forEach(b=>b.onclick=()=>{
  if(b.dataset.cmd==='close'){dialog.close();return}
  const dir=b.dataset.cmd==='next'?1:-1;
- if(dialog.open)view(current+dir);else move(dir);
+ view(current+dir);
 });
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onkeydown=e=>{if(e.key==='ArrowRight')view(current+1);if(e.key==='ArrowLeft')view(current-1)};

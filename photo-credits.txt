@@ -1,11 +1,9 @@
 LTU faculty profile and Construction Safety Research Center photography and event coverage. Original source files below.
-Construction-site photograph by Joe Holland and construction-crew photograph by Scott Blake, via Unsplash and LTU.
+Construction-crew photograph by Scott Blake, via Unsplash and LTU.
+Slideshow and note photos (hero-*.jpg, note-*.jpg): Construction Safety Research Center event albums, 2025. Handwriting typeface: Caveat, SIL Open Font License.
 ahmed-al-bayati.jpg   https://ltu.edu/wp-content/uploads/2024/08/Al-Bayati.jpg
-road-construction.jpg   https://ltu.edu/wp-content/uploads/2025/04/CSRC3-scaled.jpg
-construction-site.jpg   https://ltu.edu/wp-content/uploads/2025/02/joe-holland-80zZ1s24Nag-unsplash.jpg
 miosha-alliance.jpg   https://ltu.edu/wp-content/uploads/2025/08/08192025_CSC_LTU_CSRC_Annual_Conference-5120.jpg
 ppe-focus-group.jpg   https://ltu.edu/wp-content/uploads/2024/12/csrc_0002.jpg
-csrc-presentation.jpg   https://ltu.edu/wp-content/uploads/2025/08/08192025_CSC_LTU_CSRC_Annual_Conference-5068.jpg
 csrc-ltu.jpg   https://ltu.edu/wp-content/uploads/2025/08/08192025_CSC_LTU_CSRC_Annual_Conference-5017.jpg
 industry-roundtable.jpg   https://ltu.edu/wp-content/uploads/2025/03/CSRC-2025-6.jpg
 construction-crew.jpg   https://ltu.edu/wp-content/uploads/2025/02/scott-blake-x-ghf9LjrVg-unsplash-scaled.jpg
