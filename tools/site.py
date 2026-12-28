@@ -171,7 +171,7 @@ def check():
     for p in pages:
         h = read(p)
         for u in set(re.findall(r'(?:href|src)="([^"#:]+)"', h)):
-            if not os.path.exists(html.unescape(u)):
+            if not os.path.exists(html.unescape(u).split('?')[0]):
                 bad.append(f'{p}: missing file {u}')
         for t in re.findall(r'<img [^>]*src="(?!data:)([^"]+)"', h):
             if os.path.exists(t) and os.path.getsize(t) > 700_000:
@@ -186,8 +186,8 @@ def check():
         if p != 'index.html' and f'href="{p}"' not in h:
             bad.append(f'{p}: not linked from the home page')
     n = len(re.findall(r'<li data-year=', PUB.search(h)[2]))
-    if n < 43:
-        bad.append(f'home page lists only {n} papers; it had 43')
+    if n < 47:
+        bad.append(f'home page lists only {n} papers; it had 47')
     urls = [''] + [p for p in pages if p != 'index.html'] + sorted(glob.glob('*.pdf'))
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           ''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
