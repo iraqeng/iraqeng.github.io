@@ -1,0 +1,29 @@
+# Adding papers and news
+
+Run everything from the repository root, and finish with `python3 tools/site.py check`. It also rewrites `sitemap.xml`.
+
+## Paper
+
+`python3 tools/site.py article paper.json --pdf paper.pdf`
+
+```json
+{"slug": "short-name-2026", "title": "Sentence case title", "authors": ["Al-Bayati, Ahmed Jalil", "Last, First"],
+ "date": "2026/10/26", "venue": "Safety", "volume": "12", "issue": "6", "pages": "141", "doi": "10.3390/safety12060141",
+ "topic": "traffic", "abstract": "Copied exactly from the paper", "license": "cc-by-4.0"}
+```
+
+- `topic`: culture, ptd, utilities, incidents, workers, management, technology, traffic, delivery, cross
+- `license`: cc-by-4.0, cc-by-3.0, cc-by-nc-4.0, cc-by-nc-nd-4.0, cc-by-nc-nd-3.0, or `permission` with a `license_note` stating the publisher's rule
+- `conference`: true for a conference paper
+- No open license: leave out `--pdf`. The paper is listed with a link only. Add `"open_access": true` if it is free at the publisher.
+- A paper already listed with the same DOI is replaced, not repeated.
+
+## News
+
+`python3 tools/site.py news item.json --image photo.jpg`
+
+```json
+{"slug": "award-2027", "title": "Headline", "date": "2027-01-15", "summary": "One sentence",
+ "paragraphs": ["First", "Second"], "links": [{"text": "Source", "url": "https://example.org"}],
+ "image_alt": "What the picture shows", "image_caption": "Optional"}
+```
