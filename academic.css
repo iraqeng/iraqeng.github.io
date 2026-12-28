@@ -215,5 +215,7 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 @media(max-width:760px){.tickIn{gap:10px;min-height:66px}.tickAll,.tickBox time,#tickPrev{display:none}.tickBox a{font-size:15px}.tickBox span{-webkit-line-clamp:2}}
 @media(prefers-reduced-motion:reduce){.tickBox a{transition:none}}
 @media print{.ticker{display:none}}
-.ticker{--gutter:max(6.2vw,calc((100vw - 1260px)/2))}
-@media(max-width:760px){.tickIn{min-height:78px}.tickBox a{font-size:14.5px}.tickBox span{-webkit-line-clamp:3}}
+@media(min-width:1180px){.ticker{--gutter:max(6.2vw,calc((100vw - 1260px)/2))}}
+@media(max-width:1439px){.tickIn{min-height:62px}.tickBox span{-webkit-line-clamp:2}}
+@media(max-width:900px){.tickBox time{display:none}}
+@media(max-width:760px){.tickIn{min-height:84px}.tickIn>b{display:none}.tickBox a{font-size:15px}.tickBox span{-webkit-line-clamp:4}.tickBox span:before{content:"News: ";color:var(--blue)}}
