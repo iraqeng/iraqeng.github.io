@@ -167,3 +167,4 @@ footer{padding:34px 0 26px}.article{padding:26px var(--gutter) 40px}.article p{f
 @media print{header.bar,.actions,.arrows,.filters,.status,.outline,footer,.skip,.back,.hero .profiles,dialog{display:none!important}.hero{background:white;color:black}.hero img,.hero:after{display:none}.heroIn{min-height:auto;padding:12px 0}.intro p,.kicker{color:black}.section{padding-block:18px}.pub li,#pr li{break-inside:avoid}.pub li.folded,#pr li.folded{display:grid!important}}
 @media(max-width:374px){.contact{display:inline-flex;font-size:0;gap:0;min-width:36px;padding:0 9px}.contact svg{display:block}.barIn{gap:9px}.brand{font-size:18px}}
 .article ul{padding-left:20px;list-style:disc}.article li a{color:#14588a;text-decoration:underline;text-underline-offset:3px}
+#news li[hidden]{display:none}#news .outline{margin-top:8px}

@@ -65,5 +65,8 @@ function showProjects(){
  btn.setAttribute('aria-expanded',String(opened));btn.textContent=opened?'Show fewer projects':'View all '+projects.length+' projects'
 }
 btn.hidden=false;btn.onclick=()=>{opened=!opened;showProjects();if(!opened)$('#projects').scrollIntoView()};showProjects();
+const stories=all('#news li'),more=$('#shownews');let allNews=false;
+function showNews(){stories.forEach((li,i)=>li.hidden=!allNews&&i>=3);more.hidden=stories.length<=3;more.setAttribute('aria-expanded',String(allNews));more.textContent=allNews?'Show less news':'View all '+stories.length+' news items'}
+more.onclick=()=>{allNews=!allNews;showNews()};showNews();
 if(location.hash==='#committees')$('#committees').open=true;
 })();
