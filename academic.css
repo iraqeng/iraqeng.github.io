@@ -196,3 +196,4 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 .board .expand{display:none}
 }
 @media print{.board{display:none}}
+.aw .paper{margin:4px 0 3px;font-size:16px;line-height:1.45}.aw .paper a{color:var(--blue);text-decoration:underline}
