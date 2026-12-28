@@ -60,9 +60,9 @@ def names(au):
 
 
 def article(d, pdf):
-    need(d, 'title', 'authors', 'date', 'venue', 'topic', 'doi')
-    doi = re.sub(r'^https?://(dx\.)?doi\.org/', '', d['doi'])
-    link, year = 'https://doi.org/' + doi, d['date'][:4]
+    need(d, 'title', 'authors', 'date', 'venue', 'topic', 'url' if d.get('url') and not pdf else 'doi')
+    doi = re.sub(r'^https?://(dx\.)?doi\.org/', '', d.get('doi', ''))
+    link, year = ('https://doi.org/' + doi if doi else d['url']), d['date'][:4]
     if not re.fullmatch(r'\d{4}(/\d\d/\d\d)?', d['date']):
         die('date must be YYYY or YYYY/MM/DD')
     if any(', ' not in a for a in d['authors']):
@@ -73,7 +73,7 @@ def article(d, pdf):
     if d.get('pages'):
         cite += ', ' + d['pages'].replace('-', '–')
     href, line = link, E(cite) + ('. Conference paper' if d.get('conference') else '')
-    label = 'Publisher' if d.get('conference') else 'Journal'
+    label = d.get('link_label') or ('Publisher' if d.get('conference') else 'Journal')
     links = ''
     free = bool(d.get('open_access'))
     if pdf:
@@ -186,8 +186,8 @@ def check():
         if p != 'index.html' and f'href="{p}"' not in h:
             bad.append(f'{p}: not linked from the home page')
     n = len(re.findall(r'<li data-year=', PUB.search(h)[2]))
-    if n < 47:
-        bad.append(f'home page lists only {n} papers; it had 47')
+    if n < 79:
+        bad.append(f'home page lists only {n} papers; it had 79')
     urls = [''] + [p for p in pages if p != 'index.html'] + sorted(glob.glob('*.pdf'))
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           ''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')

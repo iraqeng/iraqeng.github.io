@@ -16,6 +16,7 @@ Run everything from the repository root, and finish with `python3 tools/site.py 
 - `license`: cc-by-4.0, cc-by-3.0, cc-by-nc-4.0, cc-by-nc-nd-4.0, cc-by-nc-nd-3.0, or `permission` with a `license_note` stating the publisher's rule
 - `conference`: true for a conference paper
 - No open license: leave out `--pdf`. The paper is listed with a link only. Add `"open_access": true` if it is free at the publisher.
+- No DOI: give `"url"` (the publisher's page) instead of `"doi"`, and `"link_label"` if the page is not the journal's.
 - A paper already listed with the same DOI is replaced, not repeated.
 
 ## News
