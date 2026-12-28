@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Site tool for iraqeng.github.io. Run from the repository root. See tools/README.md.
+"""Site tool for ahmedalbayati.com (repo iraqeng.github.io). Run from the repository root. See tools/README.md.
 
   python3 tools/site.py article paper.json [--pdf FILE]
   python3 tools/site.py news item.json [--image FILE]
@@ -7,7 +7,7 @@
 """
 import datetime, glob, html, json, os, re, shutil, sys
 
-BASE = 'https://iraqeng.github.io/'
+BASE = 'https://ahmedalbayati.com/'
 E = html.escape
 CC = {
     'cc-by-4.0': ('Creative Commons Attribution (CC BY 4.0)', 'by/4.0'),
