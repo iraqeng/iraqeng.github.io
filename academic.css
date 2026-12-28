@@ -78,7 +78,6 @@ dialog::backdrop{background:#051323cf}body:has(dialog[open]){overflow:hidden}
 [data-cmd=close]{position:absolute;right:12px;top:12px}
 .more,.back{font-size:15px;color:var(--blue);font-weight:700;line-height:1.35}
 .biography,.funding{display:grid;grid-template-columns:1fr 1.65fr;gap:7%;align-items:start}
-.portrait img{width:100%;border-radius:9px;aspect-ratio:4/5;object-fit:cover}
 .biography p,.funding p{margin:18px 0;color:#354b5e;line-height:1.75}
 .biography p a,.article p a:not(.b){color:var(--blue);text-decoration:underline}
 details{border-top:1px solid #c9d5da}
@@ -152,8 +151,7 @@ nav.open{display:grid;gap:4px;font-size:17px}nav a{border-bottom:1px solid var(-
 .rowTitle{margin-bottom:20px;flex-wrap:wrap;gap:12px}.circle{width:36px;height:36px}.arrows{gap:7px}
 #research .rowTitle{flex-wrap:nowrap}.reel{gap:16px}.photo{flex-basis:88%}.photo .category{margin-top:13px}
 .viewerBottom{display:grid;gap:16px;padding:17px}.viewer>img{height:36dvh}.viewerBottom h3{font-size:24px}
-.biography{grid-template-columns:1fr;gap:26px}.portrait img{width:180px;aspect-ratio:1/1.08;object-position:center 18%}
-.biography p,.funding p{font-size:16px;line-height:1.65}.aw{grid-template-columns:1fr}
+.biography{grid-template-columns:1fr;gap:26px}.biography p,.funding p{font-size:16px;line-height:1.65}.aw{grid-template-columns:1fr}
 .filters{gap:10px;grid-template-columns:minmax(0,1fr) minmax(102px,32%)}.search,.check{grid-column:1/-1}.filters select,.filters input{font-size:16px}.filters select{padding:0 6px}
 .pub li{grid-template-columns:1fr;gap:6px;padding-block:18px}.paperlinks{grid-column:auto}.titlelink,#news li a{font-size:17px}.year,.pub p,time,#pr b{font-size:14px}
 .book{padding:20px 15px;gap:15px}.book img{width:68px}.book h3{font-size:20px;line-height:1.2}.book .category{font-size:10px}
@@ -219,3 +217,4 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 @media(max-width:760px){.tickIn{gap:9px}.tickAll{display:none}.tickStrip a{font-size:15px;padding-inline:20px}}
 @media print{.ticker{display:none}}
 .aw li.pic{display:block;grid-row:span 4;padding:20px 0}.pic img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.pic figcaption{font-size:14px;color:var(--muted);line-height:1.5;margin-top:9px}.pic a{color:var(--blue);text-decoration:underline}
+.biography{grid-template-columns:1.1fr 1fr}.facts{padding-top:10px}@media(max-width:760px){.biography{grid-template-columns:1fr;gap:10px}}
