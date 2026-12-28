@@ -66,6 +66,13 @@ function showProjects(){
  btn.setAttribute('aria-expanded',String(opened));btn.textContent=opened?'Show fewer projects':'View all '+projects.length+' projects'
 }
 btn.hidden=false;btn.onclick=()=>{opened=!opened;showProjects();if(!opened)$('#projects').scrollIntoView()};showProjects();
+const box=$('.tickBox');let tick=0,tickTimer=0,tickOn=false;
+all('#news li').slice(0,6).forEach(li=>{const a=li.querySelector('a'),t=li.querySelector('time'),n=document.createElement('a'),s=document.createElement('span');n.href=a.getAttribute('href');s.textContent=a.textContent.trim();n.append(t.cloneNode(true),s);box.append(n)});
+const heads=[...box.children];
+function headline(n){heads[tick].classList.remove('on');tick=(n+heads.length)%heads.length;heads[tick].classList.add('on')}
+function runTicker(on){clearInterval(tickTimer);if(on)tickTimer=setInterval(()=>{if(!$('.ticker').matches(':hover')&&!box.contains(document.activeElement))headline(tick+1)},5000)}
+function setTicker(on){tickOn=on;runTicker(on);$('#tickPause').classList.toggle('stopped',!on);$('#tickPause').setAttribute('aria-label',on?'Pause headlines':'Play headlines')}
+if(heads.length){headline(0);$('.tickCtl').hidden=heads.length<2;$('#tickPause').onclick=()=>setTicker(!tickOn);$('#tickPrev').onclick=()=>{headline(tick-1);runTicker(tickOn)};$('#tickNext').onclick=()=>{headline(tick+1);runTicker(tickOn)};setTicker(heads.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)}
 const stories=all('#news li'),more=$('#shownews');let allNews=false;
 function showNews(){stories.forEach((li,i)=>li.hidden=!allNews&&i>=3);more.hidden=stories.length<=3;more.setAttribute('aria-expanded',String(allNews));more.textContent=allNews?'Show less news':'View all '+stories.length+' news items'}
 more.onclick=()=>{allNews=!allNews;showNews()};showNews();

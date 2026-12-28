@@ -197,3 +197,23 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 }
 @media print{.board{display:none}}
 .aw .paper{margin:4px 0 3px;font-size:16px;line-height:1.45}.aw .paper a{color:var(--blue);text-decoration:underline}
+
+.ticker{background:var(--cream);border-bottom:1px solid var(--rule)}
+.tickIn{display:flex;align-items:center;gap:18px;min-height:52px}
+.tickIn>b{background:var(--gold);color:var(--ink);font-size:14px;font-weight:700;padding:3px 11px;border-radius:4px}
+.tickBox{flex:1;min-width:0;display:grid}
+.tickBox a{grid-area:1/1;display:flex;gap:16px;align-items:baseline;min-width:0;font-size:16px;font-weight:600;line-height:1.35;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .45s,transform .45s,visibility .45s}
+.tickBox a.on{opacity:1;visibility:visible;transform:none}
+.tickBox time{flex:none;font-size:14px}
+.tickBox span{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}
+.tickCtl{display:flex}.tickCtl[hidden]{display:none}
+.tickCtl button{width:32px;height:36px;border:0;background:none;color:var(--ink);font:600 23px/1 inherit;font-size:23px;cursor:pointer;display:grid;place-items:center;border-radius:4px}
+.tickCtl button:hover{background:#dfe8ee}
+#tickPause i{width:10px;height:12px;border:solid var(--ink);border-width:0 3px}
+#tickPause.stopped i{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--ink)}
+.tickAll{color:var(--blue);font-size:15px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.tickIn{gap:10px;min-height:66px}.tickAll,.tickBox time,#tickPrev{display:none}.tickBox a{font-size:15px}.tickBox span{-webkit-line-clamp:2}}
+@media(prefers-reduced-motion:reduce){.tickBox a{transition:none}}
+@media print{.ticker{display:none}}
+.ticker{--gutter:max(6.2vw,calc((100vw - 1260px)/2))}
+@media(max-width:760px){.tickIn{min-height:78px}.tickBox a{font-size:14.5px}.tickBox span{-webkit-line-clamp:3}}
