@@ -12,7 +12,7 @@ Run everything from the repository root, and finish with `python3 tools/site.py 
  "topic": "traffic", "abstract": "Copied exactly from the paper", "license": "cc-by-4.0"}
 ```
 
-- `topic`: culture, ptd, utilities, incidents, workers, management, technology, traffic, delivery, cross
+- `topic`: culture, ptd, utilities, incidents, workers, management, technology, traffic, delivery, hispanic, cross
 - `license`: cc-by-4.0, cc-by-3.0, cc-by-nc-4.0, cc-by-nc-nd-4.0, cc-by-nc-nd-3.0, or `permission` with a `license_note` stating the publisher's rule
 - `conference`: true for a conference paper
 - No open license: leave out `--pdf`. The paper is listed with a link only. Add `"open_access": true` if it is free at the publisher.
