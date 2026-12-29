@@ -30,3 +30,10 @@ Run everything from the repository root, and finish with `python3 tools/site.py 
 ```
 
 Page design: `academic.css`, `academic.js` and `tools/shell.html` (header and footer of every new page).
+
+## Accepted manuscripts (Word files)
+
+`python3 tools/manuscript.py paper.json out.pdf` turns the author's final Word draft into the PDF the site may post
+(cover page with citation, DOI and publisher notice; no line numbers, emails or phone numbers). Then run
+`python3 tools/site.py article paper.json --pdf out.pdf` with `"license": "permission"` and the printed `license_note`.
+The keys are listed at the top of `tools/manuscript.py`. Look at every page before publishing.
