@@ -223,3 +223,4 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 .scene.group{inset:auto 0 0 auto;width:43%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 12%),linear-gradient(transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 12%),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
 .hero:has(.scene.group.on):after{background:linear-gradient(90deg,#081e35 0%,transparent 60%)}
 }
+@media screen and (min-width:801px){.scene.side-r{left:auto;right:0;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.42) 36%,#000 50%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.42) 36%,#000 50%)}}
