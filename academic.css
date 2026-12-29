@@ -218,3 +218,8 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 @media print{.ticker{display:none}}
 .aw li.pic{display:block;grid-row:span 4;padding:20px 0}.pic img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.pic figcaption{font-size:14px;color:var(--muted);line-height:1.5;margin-top:9px}.pic a{color:var(--blue);text-decoration:underline}
 .biography{grid-template-columns:1.1fr 1fr}.facts{padding-top:10px}@media(max-width:760px){.biography{grid-template-columns:1fr;gap:10px}}
+
+@media screen and (min-width:801px){
+.scene.group{inset:auto 0 0 auto;width:43%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 12%),linear-gradient(transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 12%),linear-gradient(transparent,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero:has(.scene.group.on):after{background:linear-gradient(90deg,#081e35 0%,transparent 60%)}
+}
