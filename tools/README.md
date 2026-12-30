@@ -50,4 +50,4 @@ Add the co-author's institution to `tools/collaborators.txt` (only where the pub
 
 ## Subscription form
 
-The `#subscribe` section stays hidden until `signup` in `academic.js` holds the MailerLite form address (`https://assets.mailerlite.com/jsonp/ACCOUNT/forms/FORM/subscribe`). MailerLite needs the fields last_name, job_title and work_type.
+The `#subscribe` form posts to the MailerLite form address in `signup` in `academic.js`. MailerLite needs the fields last_name, job_title and work_type.

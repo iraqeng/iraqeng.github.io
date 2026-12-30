@@ -63,8 +63,8 @@ if(chart){
 }
 // Subscription form, saved in MailerLite.
 const signup='https://assets.mailerlite.com/jsonp/2895354/forms/208308456735638611/subscribe',subForm=$('#subForm');
-if(signup&&subForm&&location.hash==='#subtest'){
- $('#subscribe').hidden=false;subForm.action=signup;
+if(subForm){
+ subForm.action=signup;
  subForm.onsubmit=async e=>{
   e.preventDefault();const b=subForm.querySelector('button'),m=$('.subMsg');b.disabled=true;m.textContent='Sending…';
   try{
