@@ -61,9 +61,9 @@ if(chart){
  views.onclick=e=>{const b=e.target.closest('button');if(!b)return;hide();chart.setAttribute('viewBox',b.dataset.view);views.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));size()};
  addEventListener('resize',()=>{hide();size()});size();
 }
-// Subscription form: paste the MailerLite form address here to show it.
-const signup='',subForm=$('#subForm');
-if(signup&&subForm){
+// Subscription form, saved in MailerLite.
+const signup='https://assets.mailerlite.com/jsonp/2895354/forms/208308456735638611/subscribe',subForm=$('#subForm');
+if(signup&&subForm&&location.hash==='#subtest'){
  $('#subscribe').hidden=false;subForm.action=signup;
  subForm.onsubmit=async e=>{
   e.preventDefault();const b=subForm.querySelector('button'),m=$('.subMsg');b.disabled=true;m.textContent='Sending…';
@@ -71,7 +71,7 @@ if(signup&&subForm){
    const d=new FormData(subForm);d.append('ml-submit','1');d.append('anticsrf','true');
    const r=await fetch(signup,{method:'POST',body:d}),j=await r.json();
    if(!r.ok||!j.success)throw 0;
-   subForm.reset();m.textContent='Thank you. Please check your email to confirm your subscription.';
+   subForm.reset();m.textContent='Thank you. You are now on the list for research updates.';
   }catch{m.textContent='That did not go through. Please try again, or email aalbayati@ltu.edu.'}
   b.disabled=false;
  };
