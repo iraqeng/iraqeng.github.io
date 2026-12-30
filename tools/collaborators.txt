@@ -1,82 +1,50 @@
-# institution | city | country | latitude | longitude | construction papers | cross-cultural studies
-Hong Kong Polytechnic University|Hong Kong|Hong Kong|22.30|114.18|11|0
-Hong Kong Shue Yan University|Hong Kong|Hong Kong|22.30|114.18|1|0
-Lingnan University|Hong Kong|Hong Kong|22.30|114.18|0|3
-Renmin University of China|Beijing|China|39.91|116.40|0|3
-Western Carolina University|Cullowhee, North Carolina|United States|35.31|-83.18|2|0
-Western Michigan University|Kalamazoo, Michigan|United States|42.29|-85.59|10|0
-North Carolina State University|Raleigh, North Carolina|United States|35.77|-78.64|4|0
-Oregon State University|Corvallis, Oregon|United States|44.56|-123.26|2|0
-University of Kansas|Lawrence, Kansas|United States|38.97|-95.24|2|0
-Iowa State University|Ames, Iowa|United States|42.03|-93.62|2|3
-University of Texas at San Antonio|San Antonio, Texas|United States|29.42|-98.49|2|0
-Arizona State University|Tempe, Arizona|United States|33.41|-111.91|2|0
-Virginia Tech|Blacksburg, Virginia|United States|37.23|-80.41|2|0
-Mississippi State University|Starkville, Mississippi|United States|33.45|-88.82|2|0
-University of North Carolina at Charlotte|Charlotte, North Carolina|United States|35.23|-80.84|1|0
-Michigan Technological University|Houghton, Michigan|United States|47.12|-88.57|1|0
-University of Kentucky|Lexington, Kentucky|United States|37.99|-84.48|1|0
-California State University, Northridge|Northridge, California|United States|34.23|-118.54|1|0
-George Mason University|Fairfax, Virginia|United States|38.85|-77.31|1|0
-Kennesaw State University|Kennesaw, Georgia|United States|34.02|-84.62|1|0
-University of Texas at Arlington|Arlington, Texas|United States|32.74|-97.11|1|0
-Kansas State University|Manhattan, Kansas|United States|39.18|-96.57|1|0
-Ball State University|Muncie, Indiana|United States|40.19|-85.39|1|0
-Purdue University|West Lafayette, Indiana|United States|40.43|-86.91|1|0
-University of Florida|Gainesville, Florida|United States|29.65|-82.32|1|0
-Georgia Southern University|Statesboro, Georgia|United States|32.45|-81.78|1|0
-University of Southern Mississippi|Hattiesburg, Mississippi|United States|31.33|-89.29|1|0
-Washington State University|Pullman, Washington|United States|46.73|-117.18|1|0
-Marshall University|Huntington, West Virginia|United States|38.42|-82.45|1|0
-Texas A&M University|College Station, Texas|United States|30.63|-96.33|1|0
-DTE Energy|Monroe, Michigan|United States|41.90|-83.37|1|0
-Turner Construction Company|Austin, Texas|United States|30.24|-97.76|1|0
-Clemson University|Clemson, South Carolina|United States|34.68|-82.84|0|2
-University of Rhode Island|Kingston, Rhode Island|United States|41.48|-71.52|0|1
-University of Baghdad|Baghdad|Iraq|33.34|44.40|6|3
-University of Technology, Iraq|Baghdad|Iraq|33.34|44.40|1|0
-Thi Qar University|Nasiriyah|Iraq|31.06|46.26|2|0
-University of Samarra|Samarra|Iraq|34.20|43.89|1|0
-Al-Hussein Bin Talal University|Ma’an|Jordan|30.20|35.73|3|0
-Al-Ahliyya Amman University|Amman|Jordan|31.96|35.95|1|0
-Hashemite University|Zarqa|Jordan|32.07|36.09|1|0
-University of Tabuk|Tabuk|Saudi Arabia|28.40|36.57|1|0
-King Saud University|Riyadh|Saudi Arabia|24.69|46.72|0|3
-A’Sharqiyah University|Ibra|Oman|22.69|58.53|1|0
-Technical University of Košice|Košice|Slovakia|48.71|21.26|3|0
-National Institute of Technology Warangal|Warangal|India|18.00|79.58|1|0
-Indian Institute of Technology Guwahati|Guwahati|India|26.18|91.75|1|0
-Nirma University|Ahmedabad|India|23.03|72.59|1|0
-Sardar Vallabhbhai National Institute of Technology|Surat|India|21.20|72.83|1|0
-University of East London|London|United Kingdom|51.51|-0.13|1|0
-Kingston University London|London|United Kingdom|51.51|-0.13|1|0
-London South Bank University|London|United Kingdom|51.51|-0.13|1|0
-Edinburgh Napier University|Edinburgh|United Kingdom|55.95|-3.20|1|0
-Coventry University|Coventry|United Kingdom|52.41|-1.51|1|0
-University of Sussex|Brighton|United Kingdom|50.83|-0.14|0|3
-University of Kent|Canterbury|United Kingdom|51.28|1.08|0|1
-University of York|York|United Kingdom|53.96|-1.08|0|1
-Tbilisi State University|Tbilisi|Georgia|41.69|44.83|0|3
-Thammasat University|Bangkok|Thailand|13.75|100.50|0|3
-Istanbul Bilgi University|Istanbul|Türkiye|41.01|28.95|0|3
-Higher School of Economics|Moscow|Russia|55.75|37.62|0|3
-Kazan Federal University|Kazan|Russia|55.79|49.12|0|3
-International Islamic University, Islamabad|Islamabad|Pakistan|33.72|73.04|0|3
-University of Brasília|Brasília|Brazil|-15.78|-47.93|0|3
-Mackenzie Presbyterian University|São Paulo|Brazil|-23.55|-46.65|0|3
-Pontifical Catholic University of Chile|Santiago|Chile|-33.46|-70.65|0|3
-Diego Portales University|Santiago|Chile|-33.46|-70.65|0|3
-University of Groningen|Groningen|Netherlands|53.22|6.57|0|3
-Tilburg University|Tilburg|Netherlands|51.56|5.09|0|3
-Yerevan State University|Yerevan|Armenia|40.18|44.51|0|3
-La Trobe University|Melbourne|Australia|-37.81|144.96|0|3
-Australian Catholic University|Sydney|Australia|-33.84|151.21|0|3
-University of Athens|Athens|Greece|37.98|23.73|0|3
-Hokkaido University|Sapporo|Japan|43.07|141.35|0|3
-West University of Timișoara|Timișoara|Romania|45.75|21.23|0|3
-University of Windsor|Windsor, Ontario|Canada|42.30|-83.02|0|3
-National Autonomous University of Mexico|Mexico City|Mexico|19.43|-99.13|0|3
-Universiti Utara Malaysia|Kedah|Malaysia|6.27|100.42|0|3
-Pontifical Catholic University of Argentina|Buenos Aires|Argentina|-34.61|-58.38|0|2
-Ruhr University Bochum|Bochum|Germany|51.48|7.22|0|2
-Comillas Pontifical University|Madrid|Spain|40.42|-3.70|0|1
+# institution | city | country | latitude | longitude | construction papers (cross-cultural studies are left out on purpose)
+Hong Kong Polytechnic University|Hong Kong|Hong Kong|22.30|114.18|11
+Hong Kong Shue Yan University|Hong Kong|Hong Kong|22.30|114.18|1
+Western Carolina University|Cullowhee, North Carolina|United States|35.31|-83.18|2
+Western Michigan University|Kalamazoo, Michigan|United States|42.29|-85.59|10
+North Carolina State University|Raleigh, North Carolina|United States|35.77|-78.64|4
+Oregon State University|Corvallis, Oregon|United States|44.56|-123.26|2
+University of Kansas|Lawrence, Kansas|United States|38.97|-95.24|2
+Iowa State University|Ames, Iowa|United States|42.03|-93.62|2
+University of Texas at San Antonio|San Antonio, Texas|United States|29.42|-98.49|2
+Arizona State University|Tempe, Arizona|United States|33.41|-111.91|2
+Virginia Tech|Blacksburg, Virginia|United States|37.23|-80.41|2
+Mississippi State University|Starkville, Mississippi|United States|33.45|-88.82|2
+University of North Carolina at Charlotte|Charlotte, North Carolina|United States|35.23|-80.84|1
+Michigan Technological University|Houghton, Michigan|United States|47.12|-88.57|1
+University of Kentucky|Lexington, Kentucky|United States|37.99|-84.48|1
+California State University, Northridge|Northridge, California|United States|34.23|-118.54|1
+George Mason University|Fairfax, Virginia|United States|38.85|-77.31|1
+Kennesaw State University|Kennesaw, Georgia|United States|34.02|-84.62|1
+University of Texas at Arlington|Arlington, Texas|United States|32.74|-97.11|1
+Kansas State University|Manhattan, Kansas|United States|39.18|-96.57|1
+Ball State University|Muncie, Indiana|United States|40.19|-85.39|1
+Purdue University|West Lafayette, Indiana|United States|40.43|-86.91|1
+University of Florida|Gainesville, Florida|United States|29.65|-82.32|1
+Georgia Southern University|Statesboro, Georgia|United States|32.45|-81.78|1
+University of Southern Mississippi|Hattiesburg, Mississippi|United States|31.33|-89.29|1
+Washington State University|Pullman, Washington|United States|46.73|-117.18|1
+Marshall University|Huntington, West Virginia|United States|38.42|-82.45|1
+Texas A&M University|College Station, Texas|United States|30.63|-96.33|1
+DTE Energy|Monroe, Michigan|United States|41.90|-83.37|1
+Turner Construction Company|Austin, Texas|United States|30.24|-97.76|1
+University of Baghdad|Baghdad|Iraq|33.34|44.40|6
+University of Technology, Iraq|Baghdad|Iraq|33.34|44.40|1
+Thi Qar University|Nasiriyah|Iraq|31.06|46.26|2
+University of Samarra|Samarra|Iraq|34.20|43.89|1
+Al-Hussein Bin Talal University|Ma’an|Jordan|30.20|35.73|3
+Al-Ahliyya Amman University|Amman|Jordan|31.96|35.95|1
+Hashemite University|Zarqa|Jordan|32.07|36.09|1
+University of Tabuk|Tabuk|Saudi Arabia|28.40|36.57|1
+A’Sharqiyah University|Ibra|Oman|22.69|58.53|1
+Technical University of Košice|Košice|Slovakia|48.71|21.26|3
+National Institute of Technology Warangal|Warangal|India|18.00|79.58|1
+Indian Institute of Technology Guwahati|Guwahati|India|26.18|91.75|1
+Nirma University|Ahmedabad|India|23.03|72.59|1
+Sardar Vallabhbhai National Institute of Technology|Surat|India|21.20|72.83|1
+University of East London|London|United Kingdom|51.51|-0.13|1
+Kingston University London|London|United Kingdom|51.51|-0.13|1
+London South Bank University|London|United Kingdom|51.51|-0.13|1
+Edinburgh Napier University|Edinburgh|United Kingdom|55.95|-3.20|1
+Coventry University|Coventry|United Kingdom|52.41|-1.51|1
