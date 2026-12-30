@@ -47,3 +47,7 @@ Add the co-author's institution to `tools/collaborators.txt` (only where the pub
 ## Visitor counter
 
 `visits.js` is on every page and does nothing until `code` holds the GoatCounter account code. It counts page visits and clicks on PDF links.
+
+## Subscription form
+
+The `#subscribe` section stays hidden until `signup` in `academic.js` holds the MailerLite form address (`https://assets.mailerlite.com/jsonp/ACCOUNT/forms/FORM/subscribe`). MailerLite needs the fields last_name, job_title and work_type.
