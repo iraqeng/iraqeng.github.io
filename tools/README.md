@@ -37,3 +37,9 @@ Page design: `academic.css`, `academic.js` and `tools/shell.html` (header and fo
 (cover page with citation, DOI and publisher notice; no line numbers, emails or phone numbers). Then run
 `python3 tools/site.py article paper.json --pdf out.pdf` with `"license": "permission"` and the printed `license_note`.
 The keys are listed at the top of `tools/manuscript.py`. Look at every page before publishing.
+
+## Collaboration map
+
+Add the co-author's institution to `tools/collaborators.txt` (only where the published paper names it for a co-author, not for Dr. Al-Bayati himself), then:
+
+`npm i --prefix /tmp/map d3-geo topojson-client topojson-simplify world-atlas@2 && node tools/map.mjs /tmp/map/node_modules`

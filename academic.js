@@ -38,6 +38,29 @@ all('[data-cmd]').forEach(b=>b.onclick=()=>{
 });
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onkeydown=e=>{if(e.key==='ArrowRight')view(current+1);if(e.key==='ArrowLeft')view(current-1)};
+const chart=$('.map>svg');
+if(chart){
+ const tip=$('.tip'),spots=all('.dots circle'),views=$('.views');let hot=null;
+ const hide=()=>{tip.hidden=true;if(hot)hot.classList.remove('hot');hot=null};
+ function size(){const k=chart.viewBox.baseVal.width/chart.clientWidth,s=chart.clientWidth<600?.72:1;spots.forEach(c=>c.setAttribute('r',c.dataset.r*k*s))}
+ function near(e){
+  let best=null,gap=22;
+  spots.forEach(c=>{const b=c.getBoundingClientRect(),d=Math.hypot(e.clientX-b.x-b.width/2,e.clientY-b.y-b.height/2);if(d<gap){gap=d;best=c}});
+  if(best===hot)return;hide();if(!best)return;
+  hot=best;best.classList.add('hot');tip.replaceChildren();
+  const h=document.createElement('b');h.textContent=best.dataset.place;tip.append(h);
+  best.dataset.who.split('|').forEach(w=>{const s=document.createElement('span');s.textContent=w;tip.append(s)});
+  tip.hidden=false;
+  const f=chart.parentNode.getBoundingClientRect(),b=best.getBoundingClientRect();
+  const x=b.x-f.x+b.width/2,y=b.y-f.y,w=tip.offsetWidth,t=tip.offsetHeight;
+  tip.style.left=Math.max(6,Math.min(f.width-w-6,x-w/2))+'px';tip.style.top=(y-t-8>0?y-t-8:y+b.height+8)+'px';
+ }
+ chart.addEventListener('pointermove',near);chart.addEventListener('pointerdown',near);
+ chart.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
+ views.hidden=false;
+ views.onclick=e=>{const b=e.target.closest('button');if(!b)return;hide();chart.setAttribute('viewBox',b.dataset.view);views.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));size()};
+ addEventListener('resize',()=>{hide();size()});size();
+}
 const papers=all('#pub li'),search=$('#q'),topic=$('#topic'),date=$('#date'),free=$('#free'),reset=$('#reset'),show=$('#showpapers'),count=$('#count');
 let expanded=false;
 const norm=t=>t.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();

@@ -224,3 +224,15 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 .hero:has(.scene.group.on):after{background:linear-gradient(90deg,#081e35 0%,transparent 60%)}
 }
 @media screen and (min-width:801px){.scene.side-r{left:auto;right:0;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.42) 36%,#000 50%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.42) 36%,#000 50%)}}
+.mapIntro{margin:14px 0 24px;max-width:46em;color:#354b5e}.mapIntro strong{color:var(--ink)}
+.map{position:relative;background:#0d2743;border-radius:10px;padding:18px 20px 10px;color:#fff}
+.map>svg{display:block;width:100%;height:auto;stroke-width:initial;overflow:hidden;touch-action:pan-y}
+.mapTop{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:14px}
+.mapTop ul{display:flex;gap:6px 20px;flex-wrap:wrap}.mapTop li:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffbd4a;margin-right:8px}.mapTop li.x:before{background:#86c5f0}
+.views{display:flex;gap:4px;flex-wrap:wrap}.views[hidden]{display:none}.views button{padding:5px 11px;border-radius:5px;color:#dbe7f1}.views button:hover{background:#ffffff14}.views button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.map .land{fill:#28476a}.arcs path{fill:none;stroke:#86c5f0;stroke-opacity:.22;stroke-width:1;vector-effect:non-scaling-stroke}.arcs .c{stroke:#ffbd4a;stroke-opacity:.42}
+.dots circle{fill:#86c5f0;stroke:#0d2743;stroke-width:1;vector-effect:non-scaling-stroke}.dots .c{fill:#ffbd4a}.dots .home{fill:#fff}.dots .hot{stroke:#fff;stroke-width:2.5}
+.tip{position:absolute;z-index:2;pointer-events:none;background:#fff;color:var(--ink);border-radius:6px;padding:9px 13px;font-size:14px;line-height:1.45;max-width:min(310px,80%);box-shadow:0 6px 22px #0006}.tip b,.tip span{display:block}.tip b{font-weight:600}
+.mapList{margin-top:16px}.mapList summary{cursor:pointer;font-weight:600;color:var(--blue)}.mapList ul{columns:2;column-gap:40px;margin-top:14px;font-size:15px}.mapList li{break-inside:avoid;margin-bottom:9px}.mapList b{display:block}
+.mapNote{margin-top:12px;font-size:14px;color:var(--muted)}
+@media(max-width:700px){.map{margin-inline:calc(-1*var(--gutter));border-radius:0;padding:14px 12px 8px}.mapList ul{columns:1}.views button{padding:6px 9px}}
