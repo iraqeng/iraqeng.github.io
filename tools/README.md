@@ -43,3 +43,7 @@ The keys are listed at the top of `tools/manuscript.py`. Look at every page befo
 Add the co-author's institution to `tools/collaborators.txt` (only where the published paper names it for a co-author, not for Dr. Al-Bayati himself), then:
 
 `npm i --prefix /tmp/map d3-geo topojson-client topojson-simplify world-atlas@2 && node tools/map.mjs /tmp/map/node_modules`
+
+## Visitor counter
+
+`visits.js` is on every page and does nothing until `code` holds the GoatCounter account code. It counts page visits and clicks on PDF links.
