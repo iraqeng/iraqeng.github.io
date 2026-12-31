@@ -272,3 +272,8 @@ main{overflow-x:clip}
 #wpDialog>p{margin:8px 0 20px;color:#354b5e}
 #wpForm .tick{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}#wpForm .tick input{width:20px;height:20px;flex:none;margin:1px 0 0}
 @media(max-width:480px){#wpDialog{padding:20px 18px 14px}#wpDialog h2{font-size:25px}}
+
+/* Figures from publications in the slide show. */
+.scene.figure{z-index:0;object-fit:contain;animation:none!important;transform:none!important}
+@media screen and (min-width:801px){.scene.figure{left:auto;right:max(5vw,72px);top:4%;height:92%;width:min(31.5vw,520px);object-position:100% 50%;-webkit-mask:none;mask:none}}
+@media screen and (max-width:800px){.scene.figure{inset:8px 12px auto;width:calc(100% - 24px);height:calc(clamp(268px,70vw,375px) - 64px);object-position:50% 0;-webkit-mask:none;mask:none}}

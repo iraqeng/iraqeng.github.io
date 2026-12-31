@@ -8,9 +8,9 @@ document.addEventListener('click',ev=>{if(!toggle.contains(ev.target))menu(false
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}});
 if(!$('#pub'))return;
 const scenes=all('.scene'),pause=$('#pause');let at=0,timer=0;
-function load(n){const s=scenes[n];if(s.dataset.src){s.src=s.dataset.src;delete s.dataset.src}return s}
+function load(n){const s=scenes[n];if(s.dataset.src){s.src=innerWidth<801&&s.dataset.small||s.dataset.src;delete s.dataset.src}return s}
 function turn(){const n=(at+1)%scenes.length,s=load(n);if(!s.complete||!s.naturalWidth)return;scenes[at].classList.remove('on');s.classList.add('on');at=n;load((n+1)%scenes.length)}
-function play(on){clearInterval(timer);if(on){load((at+1)%scenes.length);timer=setInterval(turn,6000)}pause.classList.toggle('stopped',!on);pause.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow')}
+function play(on){clearTimeout(timer);if(on){load((at+1)%scenes.length);const next=()=>{timer=setTimeout(()=>{turn();next()},scenes[at].classList.contains('figure')?10000:6000)};next()}pause.classList.toggle('stopped',!on);pause.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow')}
 pause.hidden=false;pause.onclick=()=>{play(pause.classList.contains('stopped'))};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)play(false);else window.addEventListener('load',()=>play(true));
 const navLinks=all('nav a');
