@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /white-papers/
 Allow: /
 
 Sitemap: https://ahmedalbayati.com/sitemap.xml
