@@ -46,7 +46,7 @@ Add the co-author's institution to `tools/collaborators.txt` (only where the pub
 
 ## Visitor counter
 
-`visits.js` is on every page and does nothing until `code` holds the GoatCounter account code. It counts page visits and clicks on PDF links.
+`visits.js` is on every page (GoatCounter account `albayati`). It counts page visits and clicks on PDF links.
 
 ## Subscription form
 

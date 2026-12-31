@@ -1,6 +1,6 @@
-// Visitor and PDF download counts (GoatCounter, no cookies). Set the account code to switch it on.
+// Visitor and PDF download counts (GoatCounter, no cookies).
 (()=>{
- const code='';
+ const code='albayati';
  if(!code)return;
  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
  s.dataset.goatcounter=`https://${code}.goatcounter.com/count`;document.head.append(s);
