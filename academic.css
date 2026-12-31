@@ -248,5 +248,10 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 @media(max-width:425px){.brand{font-size:17px;gap:7px}.mark{width:26px;height:26px}.contact{padding:0 9px;font-size:13px}.barIn{gap:7px}}
 @media(max-width:374px){.contact:not(.sub1){font-size:0;padding:0 8px;min-width:34px}.contact.sub1{font-size:13px;padding:0 8px}.brand{font-size:15px;letter-spacing:-.5px}}
 .visits{font-weight:600;color:#ffbd4a}.downloads{margin-left:16px;font-size:15px;color:var(--muted)}
-.reveal{opacity:0;translate:0 26px}.reveal.seen{opacity:1;translate:none;transition:opacity .7s ease-out,translate .7s cubic-bezier(.2,.7,.3,1);transition-delay:var(--wait,0s)}
-@media print{.reveal{opacity:1;translate:none}}
+.reveal{opacity:0;scale:.86}.reveal.seen{opacity:1;scale:1;animation:breathe 1.5s cubic-bezier(.35,0,.25,1) var(--wait,0s) backwards}
+@keyframes breathe{0%{opacity:0;scale:.86}55%{opacity:1;scale:1.035}100%{opacity:1;scale:1}}
+.photo.note.seen{animation:breathe 1.5s cubic-bezier(.35,0,.25,1) backwards,breath 5s ease-in-out 1.6s infinite alternate}
+.photo.note.seen:hover,.photo.note.seen:focus-visible{animation-play-state:paused}
+@keyframes breath{to{scale:1.045}}
+main{overflow-x:clip}
+@media print{.reveal{opacity:1;scale:1;animation:none!important}}
