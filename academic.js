@@ -20,7 +20,7 @@ function active(){
  navLinks.forEach(a=>a.classList.toggle('active',a===here))
 }
 window.addEventListener('scroll',active,{passive:true});active();
-const cards=all('.photo'),dialog=$('dialog'),pic=$('.viewer img'),cap=$('#photoTitle'),jump=$('.viewer .more');
+const cards=all('.photo'),dialog=$('.photos'),pic=$('.viewer img'),cap=$('#photoTitle'),jump=$('.viewer .more');
 let current=0;
 function view(n){
  current=(n+cards.length)%cards.length;
@@ -61,21 +61,25 @@ if(chart){
  views.onclick=e=>{const b=e.target.closest('button');if(!b)return;hide();chart.setAttribute('viewBox',b.dataset.view);views.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));size()};
  addEventListener('resize',()=>{hide();size()});size();
 }
-// Subscription form, saved in MailerLite.
-const signup='https://assets.mailerlite.com/jsonp/2895354/forms/208308456735638611/subscribe',subForm=$('#subForm');
-if(subForm){
- subForm.action=signup;
- subForm.onsubmit=async e=>{
-  e.preventDefault();const b=subForm.querySelector('button'),m=$('.subMsg');b.disabled=true;m.textContent='Sending…';
-  try{
-   const d=new FormData(subForm);d.append('ml-submit','1');d.append('anticsrf','true');
-   const r=await fetch(signup,{method:'POST',body:d}),j=await r.json();
-   if(!r.ok||!j.success)throw 0;
-   subForm.reset();m.textContent='Thank you. You are now on the list for research updates.';
-  }catch{m.textContent='That did not go through. Please try again, or email aalbayati@ltu.edu.'}
+// Forms, saved in MailerLite. The white paper form also triggers the email that carries the paper.
+const ml=id=>'https://assets.mailerlite.com/jsonp/2895354/forms/'+id+'/subscribe',subForm=$('#subForm'),wpForm=$('#wpForm');
+async function post(url,form,skip){
+ const d=new FormData(form);if(skip)d.delete(skip);d.append('ml-submit','1');d.append('anticsrf','true');
+ const r=await fetch(url,{method:'POST',body:d}),j=await r.json();
+ if(!r.ok||!j.success)throw 0;
+}
+function wire(form,url,done,also){
+ if(!form)return;form.action=url;
+ form.onsubmit=async e=>{
+  e.preventDefault();const b=form.querySelector('button'),m=form.querySelector('.subMsg');b.disabled=true;m.textContent='Sending…';
+  try{await post(url,form);if(also)await also();const to=form.elements['fields[email]'].value;form.reset();m.textContent=done.replace('{to}',to)}
+  catch{m.textContent='That did not go through. Please try again, or write to Dr. Al-Bayati using the Contact section.'}
   b.disabled=false;
  };
 }
+const updates=ml('208308456735638611');
+wire(subForm,updates,'Thank you. You are now on the list for research updates.');
+wire(wpForm,ml('208395836939306727'),'Thank you. The white paper is on its way to {to}. If you do not see it in a few minutes, check your spam folder.',async()=>{if($('#wpNews').checked)await post(updates,wpForm,'fields[white_paper]').catch(()=>{})});
 const papers=all('#pub li'),search=$('#q'),topic=$('#topic'),date=$('#date'),free=$('#free'),reset=$('#reset'),show=$('#showpapers'),count=$('#count');
 let expanded=false;
 const norm=t=>t.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -104,21 +108,29 @@ function showProjects(){
  btn.setAttribute('aria-expanded',String(opened));btn.textContent=opened?'Show fewer projects':'View all '+projects.length+' projects'
 }
 btn.hidden=false;btn.onclick=()=>{opened=!opened;showProjects();if(!opened)$('#projects').scrollIntoView()};showProjects();
-const box=$('.tickBox'),tickBtn=$('#tickPause'),track=document.createElement('div'),strip=document.createElement('div');
-track.className='tickTrack';strip.className='tickStrip';
-all('#news li').slice(0,8).forEach(li=>{const a=li.querySelector('a'),n=document.createElement('a'),s=document.createElement('span');n.href=a.getAttribute('href');s.textContent=a.textContent.trim();n.append(li.querySelector('time').cloneNode(true),s);strip.append(n)});
-function setTicker(on){track.classList.toggle('stopped',!on);tickBtn.classList.toggle('stopped',!on);tickBtn.setAttribute('aria-label',on?'Pause news':'Play news')}
-if(strip.children.length){
- track.append(strip);box.append(track);
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)box.classList.add('still');
- else{
-  const fit=()=>{while(track.children.length>1)track.lastChild.remove();const w=strip.offsetWidth;if(!w)return;
-   for(let i=Math.ceil(box.offsetWidth/w);i>0;i--){const c=strip.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.append(c)}
-   track.style.setProperty('--shift',-w+'px');track.style.setProperty('--time',w/55+'s')};
-  fit();document.fonts?.ready.then(fit);let wide=innerWidth;window.addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;fit()}});
-  strip.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))track.classList.add('held')});strip.addEventListener('focusout',()=>{track.classList.remove('held');box.scrollLeft=0});
-  tickBtn.hidden=false;tickBtn.onclick=()=>setTicker(track.classList.contains('stopped'));
- }
+function ticker(bar,items,what){
+ const box=bar.querySelector('.tickBox'),btn=bar.querySelector('.tickPause'),track=document.createElement('div'),strip=document.createElement('div');
+ if(!items.length)return;
+ track.className='tickTrack';strip.className='tickStrip';strip.append(...items);track.append(strip);box.append(track);
+ const set=on=>{track.classList.toggle('stopped',!on);btn.classList.toggle('stopped',!on);btn.setAttribute('aria-label',(on?'Pause ':'Play ')+what)};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){box.classList.add('still');return}
+ const fit=()=>{while(track.children.length>1)track.lastChild.remove();const w=strip.offsetWidth;if(!w)return;
+  for(let i=Math.ceil(box.offsetWidth/w);i>0;i--){const c=strip.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a,button').forEach(a=>a.tabIndex=-1);track.append(c)}
+  track.style.setProperty('--shift',-w+'px');track.style.setProperty('--time',w/55+'s')};
+ fit();document.fonts?.ready.then(fit);let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;fit()}});
+ strip.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))track.classList.add('held')});strip.addEventListener('focusout',()=>{track.classList.remove('held');box.scrollLeft=0});
+ btn.hidden=false;btn.onclick=()=>set(track.classList.contains('stopped'));
+}
+ticker($('.ticker'),all('#news li').slice(0,8).map(li=>{const a=li.querySelector('a'),n=document.createElement('a'),s=document.createElement('span');n.href=a.getAttribute('href');s.textContent=a.textContent.trim();n.append(li.querySelector('time').cloneNode(true),s);return n}),'news');
+const wpBar=$('.papers'),wpBox=$('#wpDialog');
+if(wpBar&&wpBox&&wpBox.showModal){
+ const pick=wpForm.elements['fields[white_paper]'];
+ wpBar.hidden=false;
+ ticker(wpBar,[...pick.options].slice(1).map(o=>{const b=document.createElement('button');b.type='button';b.dataset.paper=o.value;b.textContent=o.textContent;return b}),'white papers');
+ const ask=v=>{pick.value=v;wpForm.querySelector('.subMsg').textContent='';wpBox.showModal();wpBox.scrollTop=0;wpForm.elements[v?'fields[name]':'fields[white_paper]'].focus()};
+ wpBar.addEventListener('click',e=>{const b=e.target.closest('[data-paper]');if(b)ask(b.dataset.paper)});
+ $('#wpAll').onclick=()=>ask('');$('.wpClose').onclick=()=>wpBox.close();
+ wpBox.addEventListener('mousedown',e=>{if(e.target===wpBox){const r=wpBox.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)wpBox.close()}});
 }
 const stories=all('#news li'),more=$('#shownews');let allNews=false;
 function showNews(){stories.forEach((li,i)=>li.hidden=!allNews&&i>=3);more.hidden=stories.length<=3;more.setAttribute('aria-expanded',String(allNews));more.textContent=allNews?'Show less news':'View all '+stories.length+' news items'}
@@ -127,7 +139,7 @@ if(location.hash==='#committees')$('#committees').open=true;
 // Sections breathe in each time they scroll into view. Skipped for people who ask their device for less motion.
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const parts=all('main section h2, main section h2~p, main section li, main section details, main section figure, .photo.note, .funding img, #subForm, #subscribe p, .book')
-  .filter(e=>!e.closest('.hero,.ticker,details li')&&!e.parentElement.closest('li,figure,#subForm'));
+  .filter(e=>!e.closest('.hero,.ticker,details li')&&!e.parentElement.closest('li,figure,#subForm,dialog'));
  const enter=new IntersectionObserver(list=>{
   let n=0;
   list.forEach(({target:e,isIntersecting:on})=>{if(on&&!e.classList.contains('seen')){e.style.setProperty('--wait',Math.min(n++,6)*.12+'s');e.classList.add('seen')}});

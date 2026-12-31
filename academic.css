@@ -208,10 +208,10 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 .tickTrack.held{animation:none}
 @keyframes tick{to{transform:translateX(var(--shift,-50%))}}
 .tickBox.still{overflow-x:auto}.still .tickTrack{animation:none}
-#tickPause{width:34px;height:36px;flex:none;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:4px}#tickPause[hidden]{display:none}
-#tickPause:hover{background:#dfe8ee}
-#tickPause i{width:10px;height:12px;border:solid var(--ink);border-width:0 3px}
-#tickPause.stopped i{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--ink)}
+.tickPause{width:34px;height:36px;flex:none;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:4px}.tickPause[hidden]{display:none}
+.tickPause:hover{background:#dfe8ee}
+.tickPause i{width:10px;height:12px;border:solid var(--ink);border-width:0 3px}
+.tickPause.stopped i{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--ink)}
 .tickAll{color:var(--blue);font-size:15px;font-weight:700;white-space:nowrap}
 @media(min-width:1180px){.ticker{--gutter:max(6.2vw,calc((100vw - 1260px)/2))}}
 @media(max-width:760px){.tickIn{gap:9px}.tickAll{display:none}.tickStrip a{font-size:15px;padding-inline:20px}}
@@ -238,11 +238,11 @@ main:has(.board),main:has(.board)~footer{--rail:clamp(158px,13.4vw,232px);--gutt
 @media(max-width:700px){.map{margin-inline:calc(-1*var(--gutter));border-radius:0;padding:14px 12px 8px}.mapList ul{columns:1}.views button{padding:6px 9px}}
 #subscribe{border-top:1px solid var(--rule)}
 .subGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 64px}.subGrid p{margin-top:14px;color:#354b5e;max-width:30em}
-#subForm{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}#subForm .wide{grid-column:1/-1}
-#subForm label span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}#subForm input,#subForm select{width:100%;height:48px;border:1px solid #8fa3b3;border-radius:6px;padding:0 14px;background:#fff;font-size:16px}
-#subForm button{justify-self:start;background:var(--ink);color:#fff;font-weight:600;padding:12px 26px;border-radius:6px}#subForm button:hover{background:var(--blue)}#subForm button:disabled{opacity:.6}
-#subForm .subMsg{grid-column:1/-1;margin:0;min-height:1.6em;font-weight:500;color:var(--ink)}
-@media(max-width:800px){.subGrid{grid-template-columns:1fr}}@media(max-width:480px){#subForm{grid-template-columns:1fr}}
+:is(#subForm,#wpForm){display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}:is(#subForm,#wpForm) .wide{grid-column:1/-1}
+:is(#subForm,#wpForm) label span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}:is(#subForm,#wpForm) input,:is(#subForm,#wpForm) select{width:100%;height:48px;border:1px solid #8fa3b3;border-radius:6px;padding:0 14px;background:#fff;font-size:16px}
+:is(#subForm,#wpForm) button{justify-self:start;background:var(--ink);color:#fff;font-weight:600;padding:12px 26px;border-radius:6px}:is(#subForm,#wpForm) button:hover{background:var(--blue)}:is(#subForm,#wpForm) button:disabled{opacity:.6}
+:is(#subForm,#wpForm) .subMsg{grid-column:1/-1;margin:0;min-height:1.6em;font-weight:500;color:var(--ink)}
+@media(max-width:800px){.subGrid{grid-template-columns:1fr}}@media(max-width:480px){:is(#subForm,#wpForm){grid-template-columns:1fr}}
 .sub1{background:var(--gold);color:#0c2237;margin-right:-12px}.sub1:hover{background:#ffd486;color:#0c2237}
 @media(max-width:1100px){.sub1{margin-right:-6px}}@media(max-width:820px){.sub1{margin-right:0}}
 @media(max-width:425px){.brand{font-size:17px;gap:7px}.mark{width:26px;height:26px}.contact{padding:0 9px;font-size:13px}.barIn{gap:7px}}
@@ -258,3 +258,17 @@ main{overflow-x:clip}
 
 @media screen and (min-width:801px){.scene.people{left:auto;right:0;width:55%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}.scene.people.pair{width:46%}
 .hero:has(.scene.people):after{background:linear-gradient(90deg,#081e35 0%,#081e35 40%,rgba(8,30,53,.72) 52%,rgba(8,30,53,.3) 62%,transparent 72%)}}
+
+/* White papers: second running line and request form. */
+.ticker.papers{background:var(--ink);border-bottom:0}.ticker.papers[hidden]{display:none}
+.papers .tickStrip button{white-space:nowrap;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;color:#fff;background:none;border:0;border-right:2px solid var(--gold);border-radius:0;padding:8px 32px;cursor:pointer}.papers .tickStrip button:hover{text-decoration:underline;text-underline-offset:4px}
+.papers .tickAll{background:none;border:0;padding:8px 0;cursor:pointer;color:var(--gold);font-family:inherit}
+.papers .tickPause:hover{background:#ffffff22}.papers .tickPause i{border-color:#fff}.papers .tickPause.stopped i{border-color:transparent;border-left-color:#fff}
+.papers :focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+@media(max-width:760px){.papers .tickStrip button{font-size:15px;padding-inline:20px}}
+#wpDialog{max-width:min(680px,94vw);padding:26px 30px 22px;overflow:auto}
+.wpTop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}#wpDialog h2{font-size:30px;line-height:1.15;margin:0}
+.wpClose{flex:none;width:44px;height:44px;margin:-8px -12px 0 0;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;border-radius:6px;color:var(--ink)}.wpClose:hover{background:#e6edf2}
+#wpDialog>p{margin:8px 0 20px;color:#354b5e}
+#wpForm .tick{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}#wpForm .tick input{width:20px;height:20px;flex:none;margin:1px 0 0}
+@media(max-width:480px){#wpDialog{padding:20px 18px 14px}#wpDialog h2{font-size:25px}}
