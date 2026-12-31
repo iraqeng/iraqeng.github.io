@@ -124,4 +124,18 @@ const stories=all('#news li'),more=$('#shownews');let allNews=false;
 function showNews(){stories.forEach((li,i)=>li.hidden=!allNews&&i>=3);more.hidden=stories.length<=3;more.setAttribute('aria-expanded',String(allNews));more.textContent=allNews?'Show less news':'View all '+stories.length+' news items'}
 more.onclick=()=>{allNews=!allNews;showNews()};showNews();
 if(location.hash==='#committees')$('#committees').open=true;
+// Sections fade in as the visitor scrolls. Skipped for people who ask their device for less motion.
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const parts=all('main section h2, main section h2~p, main section li, main section details, main section figure, .photo.note, .funding img, #subForm, #subscribe p, main section .tools, .book')
+  .filter(e=>!e.closest('.hero,.ticker,details li')&&!e.parentElement.closest('li,figure,#subForm')&&e.getBoundingClientRect().top>innerHeight*.92&&e.getBoundingClientRect().left<innerWidth);
+ const watch=new IntersectionObserver(list=>{
+  let n=0;
+  list.forEach(({target:e,isIntersecting:on,boundingClientRect:b})=>{
+   if(!on&&!(b.height&&b.top<0))return;
+   watch.unobserve(e);if(on)e.style.setProperty('--wait',Math.min(n++,5)*.08+'s');e.classList.add('seen');
+   setTimeout(()=>{e.classList.remove('reveal','seen');e.style.removeProperty('--wait')},1400);
+  });
+ },{rootMargin:'0px 0px -7% 0px'});
+ parts.forEach(e=>{e.classList.add('reveal');watch.observe(e)});
+}
 })();
