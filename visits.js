@@ -9,5 +9,11 @@
   const f=a.pathname.split('/').pop();
   if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'download-'+f,title:'PDF: '+f,event:true});
  };
+ // Public counts. They appear once "Allow adding visitor counts on your website" is on in GoatCounter.
+ const total=async p=>{try{const r=await fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent(p)}.json`);return r.ok?(await r.json()).count:''}catch{return ''}};
+ const show=(where,cls,n,word)=>{if(!n||!where)return;const s=document.createElement('span');s.className=cls;s.textContent=n+' '+word+(n==='1'?'':'s');where.append(s)};
+ total('TOTAL').then(n=>show(document.querySelector('.footlinks .profiles')||document.querySelector('.footlinks'),'visits',n,'visit'));
+ const pdf=document.querySelector('.article a[href$=".pdf"]');
+ if(pdf)total('download-'+pdf.pathname.split('/').pop()).then(n=>show(pdf.parentNode,'downloads',n,'download'));
  addEventListener('click',count);addEventListener('auxclick',count);
 })();
