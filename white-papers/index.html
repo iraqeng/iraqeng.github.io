@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>White paper | Ahmed Al-Bayati</title><link rel="canonical" href="https://ahmedalbayati.com/white-papers/"><link rel="stylesheet" href="../academic.css?v=ad11">
+<style>.wpPage{max-width:640px;margin:0 auto;padding:12vh 24px}.wpPage h1{font:500 38px/1.15 var(--serif);margin:0 0 16px}.wpPage p{margin:0 0 24px;color:#354b5e;font-size:18px}.wpPage .btn{display:inline-block;background:var(--ink);color:#fff;font-weight:600;padding:14px 26px;border-radius:6px;margin:0 12px 12px 0;text-decoration:none}.wpPage [hidden]{display:none}.wpPage .home{color:var(--blue);text-decoration:underline}</style></head>
+<body><main class="wpPage"><h1 id="t">Opening your white paper…</h1><p id="m" role="status">This takes a few seconds.</p><div id="go" hidden><a class="btn" id="open">Open the PDF</a><a class="btn" id="save">Download the PDF</a></div><p><a class="home" href="../">Visit ahmedalbayati.com</a></p></main>
+<script>
+// The papers are stored locked. The key comes with the link in the email sent after the request form.
+(async()=>{
+ const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),p=q.get('p')||'',k=q.get('k')||'';
+ try{
+  if(!/^[a-z-]{3,60}$/.test(p)||!/^[0-9a-f]{32}$/.test(k))throw 0;
+  const r=await fetch(p+'.bin');if(!r.ok)throw 0;const d=await r.arrayBuffer();
+  const key=await crypto.subtle.importKey('raw',new Uint8Array(k.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['decrypt']);
+  const pdf=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12));
+  const u=URL.createObjectURL(new File([pdf],p+'.pdf',{type:'application/pdf'}));
+  $('open').href=$('save').href=u;$('save').download=p+'.pdf';$('go').hidden=false;
+  $('t').textContent='Your white paper is ready';$('m').textContent='Thank you for your interest in our research.';
+  $('go').onclick=()=>window.goatcounter&&goatcounter.count&&goatcounter.count({path:'download-white-paper-'+p,title:'White paper: '+p,event:true});
+ }catch{$('t').textContent='Please request the white paper';$('m').textContent='White papers are sent by email. Choose one from the White papers line on the home page, fill in the short form, and use the link in the email.'}
+})();
+</script><script src="../visits.js?v=3" defer></script></body></html>
