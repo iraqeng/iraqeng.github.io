@@ -79,7 +79,7 @@ function wire(form,url,done,also){
 }
 const updates=ml('208308456735638611');
 wire(subForm,updates,'Thank you. You are now on the list for research updates.');
-wire(wpForm,ml('208395836939306727'),'Thank you. The white paper is on its way to {to}. If you do not see it in a few minutes, check your spam folder.',async()=>{if($('#wpNews').checked)await post(updates,wpForm,'fields[white_paper]').catch(()=>{})});
+wire(wpForm,ml('208395836939306727'),'Thank you. Check your email at {to}. If it asks you to confirm your address, do that first and the white paper will follow. If nothing arrives in a few minutes, look in your spam folder.',async()=>{if($('#wpNews').checked)await post(updates,wpForm,'fields[white_paper]').catch(()=>{})});
 const papers=all('#pub li'),search=$('#q'),topic=$('#topic'),date=$('#date'),free=$('#free'),reset=$('#reset'),show=$('#showpapers'),count=$('#count');
 let expanded=false;
 const norm=t=>t.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
