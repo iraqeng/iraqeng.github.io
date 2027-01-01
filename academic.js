@@ -13,10 +13,13 @@ function turn(){const n=(at+1)%scenes.length,s=load(n);if(!s.complete||!s.natura
 function play(on){clearTimeout(timer);if(on){load((at+1)%scenes.length);const next=()=>{timer=setTimeout(()=>{turn();next()},scenes[at].classList.contains('figure')?10000:6000)};next()}pause.classList.toggle('stopped',!on);pause.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow')}
 pause.hidden=false;pause.onclick=()=>{play(pause.classList.contains('stopped'))};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)play(false);else window.addEventListener('load',()=>play(true));
+// Keep the running lines just under the menu bar, whatever its height.
+const bar=$('.bar'),lines=$('.lines'),edge=()=>parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||78;
+if(lines&&'ResizeObserver' in window){const fit=()=>{const s=document.documentElement.style;s.setProperty('--bar',bar.offsetHeight-1+'px');s.setProperty('--lines',lines.offsetHeight+'px')},o=new ResizeObserver(fit);o.observe(bar);o.observe(lines)}
 const navLinks=all('nav a');
 function active(){
  let top=0,here=null;
- navLinks.forEach(a=>{let y=$(a.hash).getBoundingClientRect().top;if(y<=118&&(!here||y>top)){top=y;here=a}});
+ navLinks.forEach(a=>{let y=$(a.hash).getBoundingClientRect().top;if(y<=edge()+40&&(!here||y>top)){top=y;here=a}});
  navLinks.forEach(a=>a.classList.toggle('active',a===here))
 }
 window.addEventListener('scroll',active,{passive:true});active();

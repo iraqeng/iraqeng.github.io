@@ -277,3 +277,10 @@ main{overflow-x:clip}
 .scene.figure{z-index:0;object-fit:contain;animation:none!important;transform:none!important}
 @media screen and (min-width:801px){.scene.figure{left:auto;right:max(5vw,72px);top:4%;height:92%;width:min(31.5vw,520px);object-position:100% 50%;-webkit-mask:none;mask:none}}
 @media screen and (max-width:800px){.scene.figure{inset:8px 12px auto;width:calc(100% - 24px);height:calc(clamp(268px,70vw,375px) - 64px);object-position:50% 0;-webkit-mask:none;mask:none}}
+
+/* Running lines stay under the menu bar while the page scrolls. */
+.lines{position:sticky;top:var(--bar,78px);z-index:9;box-shadow:0 4px 12px #102a451f}
+:root:has(.lines){scroll-padding-top:calc(var(--bar,78px) + var(--lines,106px))}
+@media(max-width:760px){.lines .tickIn{min-height:42px}.lines .tickStrip a,.lines .tickStrip button{padding-block:4px}}
+@media(max-height:480px){.lines{position:static}:root:has(.lines){scroll-padding-top:var(--bar,78px)}}
+@media print{.lines{display:none}}
